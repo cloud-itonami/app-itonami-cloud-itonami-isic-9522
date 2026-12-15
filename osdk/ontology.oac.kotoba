@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9522
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.householdappliancerepair.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9522")
+  (:iri-base "https://itonami.cloud/ns/household-appliance-repair#")
+
+  (class :household-appliance-repair/RepairJob
+    (:extends [:kotoba/Resource])
+    (:implements [:household-appliance-repair/DomainGovernedArtifact])
+    (:primary-key :household-appliance-repair/entityId)
+    (:required [:household-appliance-repair/entityId :household-appliance-repair/jobCode :household-appliance-repair/applianceType :household-appliance-repair/applianceBrand :household-appliance-repair/applianceModel :household-appliance-repair/intakeTimestamp :household-appliance-repair/completionTimestamp])
+    (:invariant "A RepairJob must transition through phases in strict order: intake → assessment → repair → screening → completion. No phase may be skipped o")
+    (:meaning "governor"))
+
+  (class :household-appliance-repair/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:household-appliance-repair/DomainGovernedArtifact])
+    (:primary-key :household-appliance-repair/entityId)
+    (:required [:household-appliance-repair/entityId :household-appliance-repair/jurisdictionCode :household-appliance-repair/assessmentTimestamp :household-appliance-repair/safetyCompliant :household-appliance-repair/refrigerantHandlingRequired :household-appliance-repair/assessmentNotes :household-appliance-repair/riskScore])
+    (:invariant "If a RepairJob.isRefrigerantAppliance is true, then the assigned RepairOperator must hold an active RefrigerantCertification before the repa")
+    (:meaning "guard"))
+
+  (class :household-appliance-repair/SafetyScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:household-appliance-repair/DomainGovernedArtifact])
+    (:primary-key :household-appliance-repair/entityId)
+    (:required [:household-appliance-repair/entityId :household-appliance-repair/screeningTimestamp :household-appliance-repair/electricalTestResult :household-appliance-repair/thermalTestResult :household-appliance-repair/leakTestResult :household-appliance-repair/passed :household-appliance-repair/remediationRequired])
+    (:invariant "A RepairJob may only be completed when its associated SafetyScreening.passed is true and no remediationRequired flag remains set.")
+    (:meaning "guard"))
+
+  (class :household-appliance-repair/RefrigerantCertification
+    (:extends [:kotoba/Resource])
+    (:implements [:household-appliance-repair/DomainGovernedArtifact])
+    (:primary-key :household-appliance-repair/entityId)
+    (:required [:household-appliance-repair/entityId :household-appliance-repair/certificationNumber :household-appliance-repair/issuedTimestamp :household-appliance-repair/expiryTimestamp :household-appliance-repair/certificationLevel :household-appliance-repair/jurisdictionCode :household-appliance-repair/isActive])
+    (:invariant "Every RepairJob must have at least one RegulatoryAssessment whose jurisdictionCode matches the operator's registered jurisdiction before any")
+    (:meaning "policy"))
+
+  (class :household-appliance-repair/RepairOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:household-appliance-repair/DomainGovernedArtifact])
+    (:primary-key :household-appliance-repair/entityId)
+    (:required [:household-appliance-repair/entityId :household-appliance-repair/operatorName :household-appliance-repair/operatorType :household-appliance-repair/registrationTimestamp :household-appliance-repair/activeStatus :household-appliance-repair/certificationCount :household-appliance-repair/completedJobCount])
+    (:invariant "A RepairOperator with activeStatus=false must not be assigned to any new RepairJob, and all active certifications must be re-verified before")
+    (:meaning "policy"))
+
+  (class :household-appliance-repair/RepairPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:household-appliance-repair/DomainGovernedArtifact])
+    (:primary-key :household-appliance-repair/entityId)
+    (:required [:household-appliance-repair/entityId :household-appliance-repair/phaseName :household-appliance-repair/phaseOrder :household-appliance-repair/startedTimestamp :household-appliance-repair/endedTimestamp :household-appliance-repair/isCurrent :household-appliance-repair/phaseDescription])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A discrete phase within the repair workflow lifecycle (intake, assessment, repair, screening, completion)."))
+
+  (relation :household-appliance-repair/repairJobHasAssessment
+    (:from :household-appliance-repair/RepairJob)
+    (:to :household-appliance-repair/RegulatoryAssessment)
+    (:foreign-key :household-appliance-repair/entityId))
+
+  (relation :household-appliance-repair/repairJobHasSafetyScreening
+    (:from :household-appliance-repair/RepairJob)
+    (:to :household-appliance-repair/SafetyScreening)
+    (:foreign-key :household-appliance-repair/entityId))
+
+  (relation :household-appliance-repair/repairOperatorHoldsCertification
+    (:from :household-appliance-repair/RepairOperator)
+    (:to :household-appliance-repair/RefrigerantCertification)
+    (:foreign-key :household-appliance-repair/entityId))
+
+  (relation :household-appliance-repair/repairJobHasPhase
+    (:from :household-appliance-repair/RepairJob)
+    (:to :household-appliance-repair/RepairPhase)
+    (:foreign-key :household-appliance-repair/entityId))
+
+  (relation :household-appliance-repair/repairOperatorExecutesJob
+    (:from :household-appliance-repair/RepairOperator)
+    (:to :household-appliance-repair/RepairJob)
+    (:foreign-key :household-appliance-repair/entityId))
+
+  (action :household-appliance-repair/register-repair-job
+    (:target :household-appliance-repair/RepairJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new repair job record when an appliance is received for repair."))
+
+  (action :household-appliance-repair/submit-regulatory-assessment
+    (:target :household-appliance-repair/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the outcome of a jurisdiction-specific regulatory evaluation for a repair job."))
+
+  (action :household-appliance-repair/perform-safety-screening
+    (:target :household-appliance-repair/SafetyScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log post-repair safety test results and determine if the appliance is safe for return."))
+
+  (action :household-appliance-repair/verify-refrigerant-certification
+    (:target :household-appliance-repair/RefrigerantCertification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate that an operator's refrigerant-handling certification is current and valid."))
+
+  (action :household-appliance-repair/advance-repair-phase
+    (:target :household-appliance-repair/RepairPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a repair job to the next phase in the workflow lifecycle."))
+
+  (action :household-appliance-repair/complete-repair-job
+    (:target :household-appliance-repair/RepairJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a repair job as completed and record the final cost and return timestamp."))
+
+)
