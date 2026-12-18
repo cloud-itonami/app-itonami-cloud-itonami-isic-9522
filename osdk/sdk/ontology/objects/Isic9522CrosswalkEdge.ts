@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RefrigerantCertification } from './RefrigerantCertification.js';
-import type { RepairJob } from './RepairJob.js';
+import type { Isic9522ConceptNode } from './Isic9522ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepairOperator {
+export namespace Isic9522CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'certificationCount'
-    | 'completedJobCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorName'
-    | 'operatorType'
-    | 'registrationTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedJobs: RepairJob.ObjectSet;
-    readonly certifications: RefrigerantCertification.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9522ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationCount'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompletedJobCount'
-     */
-    readonly completedJobCount: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace RepairOperator {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace RepairOperator {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'MappingRelation'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace RepairOperator {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepairOperator, RepairOperator.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9522CrosswalkEdge, Isic9522CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairOperator.Props = keyof RepairOperator.Props,
-  > = $Osdk.Instance<RepairOperator, OPTIONS, K>;
+    K extends keyof Isic9522CrosswalkEdge.Props = keyof Isic9522CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9522CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepairOperator.Props = keyof RepairOperator.Props,
+    K extends keyof Isic9522CrosswalkEdge.Props = keyof Isic9522CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepairOperator extends $ObjectTypeDefinition {
+export interface Isic9522CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepairOperator';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9522CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepairOperator.ObjectSet;
-    props: RepairOperator.Props;
-    linksType: RepairOperator.Links;
-    strictProps: RepairOperator.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RepairOperator';
-    description: 'An individual or entity authorized to perform household appliance repair operations.';
-    displayName: 'Repair Operator';
+    objectSet: Isic9522CrosswalkEdge.ObjectSet;
+    props: Isic9522CrosswalkEdge.Props;
+    linksType: Isic9522CrosswalkEdge.Links;
+    strictProps: Isic9522CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9522CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9522 concepts to external registries.';
+    displayName: 'ISIC-9522 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,30 @@ export interface RepairOperator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedJobs: $ObjectMetadata.Link<RepairJob, true>;
-      certifications: $ObjectMetadata.Link<RefrigerantCertification, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic9522ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationCount'
+       *   display name: 'ConceptNodeId'
        */
-      certificationCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompletedJobCount'
-       */
-      completedJobCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,15 +193,15 @@ export interface RepairOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface RepairOperator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'MappingRelation'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorType'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface RepairOperator extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RepairOperator';
+    rid: 'ri.Isic9522CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepairOperator = {
+export const Isic9522CrosswalkEdge = {
   type: 'object',
-  apiName: 'RepairOperator',
+  apiName: 'Isic9522CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepairOperator',
+    rid: 'ri.Isic9522CrosswalkEdge',
   },
-} satisfies RepairOperator & { internalDoNotUseMetadata: { rid: string } } as RepairOperator;
+} satisfies Isic9522CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9522CrosswalkEdge;
